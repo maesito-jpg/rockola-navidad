@@ -1,0 +1,126 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080d1b">
+<title>Rockola Navidad 2026</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;padding:22px 15px 48px;
+ min-height:100vh;color:#f7f8ff;
+ font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+ background:radial-gradient(ellipse at 12% 0%,#243d69,transparent 36%),
+ radial-gradient(ellipse at 90% 30%,#3b2458,transparent 32%),
+ linear-gradient(145deg,#080d1b,#10182c 55%,#090d1a);
+}
+.wrap{max-width:720px;margin:auto}
+.topline{display:flex;justify-content:space-between;color:#c5d0e3;font-size:11px;letter-spacing:2px;margin-bottom:16px}
+.hero,.card{
+ border:1px solid #ffffff25;border-radius:28px;overflow:hidden;
+ background:#ffffff0d;box-shadow:0 20px 60px #0005;
+}
+.cover{position:relative;aspect-ratio:1.55/1}
+.cover img{width:100%;height:100%;object-fit:cover}
+.cover:after{content:"";position:absolute;inset:40% 0 0;background:linear-gradient(0deg,#10182b,transparent)}
+.cover-tag{position:absolute;z-index:2;top:15px;left:15px;padding:9px 13px;border-radius:30px;background:#0a132acc;font-size:10px;letter-spacing:2px}
+.hero-copy{position:relative;margin-top:-45px;z-index:2;text-align:center;padding:0 22px 27px}
+.kicker{font-size:11px;letter-spacing:3px;color:#f3d28b;text-transform:uppercase}
+h1{font-size:clamp(42px,10vw,66px);line-height:.98;letter-spacing:-3px;margin:12px 0;background:linear-gradient(110deg,#fff,#f3d28b,#c4e4ff);background-clip:text;color:transparent}
+.hero-copy p{color:#d4deed;font-size:14px;line-height:1.7}
+.badges{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin-top:18px}
+.badge{font-size:11px;border:1px solid #ffffff25;background:#ffffff0d;padding:9px 12px;border-radius:30px}
+.card{margin-top:18px;padding:25px;background:linear-gradient(145deg,#ffffff13,#ffffff08)}
+.cardhead{display:flex;align-items:center;gap:13px;margin-bottom:22px}
+.iconbox{width:46px;height:46px;display:grid;place-items:center;border-radius:15px;background:linear-gradient(145deg,#f3d28b,#b58a4c);color:#18233a;font-size:24px}
+h2{font-size:22px;margin:0 0 5px}
+.sub{margin:0;color:#aab4ca;font-size:12px}
+label{display:block;margin:18px 0 8px;font-size:12px;font-weight:800;letter-spacing:.5px}
+.optional{color:#9eb0c8;font-size:10px}
+input{width:100%;padding:16px 15px;border:1px solid #ffffff26;border-radius:15px;background:#080f20;color:white;font-size:15px;outline:none}
+input::placeholder{color:#8190a8}
+input:focus{border-color:#e9c879;box-shadow:0 0 0 4px #e9c87918}
+.hint{font-size:11px;color:#aab8cd;margin-top:8px}
+button{width:100%;margin-top:23px;padding:17px;border:0;border-radius:16px;background:linear-gradient(110deg,#f5d992,#d8b36b,#a9d8ff);color:#111b2d;font-size:15px;font-weight:800}
+.success{display:none;margin-top:15px;padding:14px;border-radius:14px;background:#1a493b;color:#d8ffed;font-size:13px}
+.footnote{text-align:center;color:#aab7ca;font-size:11px;line-height:1.7;margin-top:18px}
+.signature{text-align:center;margin-top:22px;color:#9baac0;font-size:10px;letter-spacing:2px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div class="topline">
+<span>✦ EDICIÓN ESPECIAL · 2026</span>
+<span>● NOCHE DE MÚSICA</span>
+</div>
+
+<header class="hero">
+<div class="cover">
+<img src="foto-navidad.jpeg" alt="Nuestra Navidad en familia">
+<span class="cover-tag">✧ NUESTRA NAVIDAD ✧</span>
+</div>
+
+<div class="hero-copy">
+<div class="kicker">Una noche · mil recuerdos</div>
+<h1>Rockola<br>Navidad</h1>
+<p>La banda sonora de nuestra familia la hacemos entre todos. Elige esa canción que te sabes de memoria y hagamos que suene. ✨</p>
+<div class="badges">
+<span class="badge">🎄 En familia</span>
+<span class="badge">🎶 Tú eliges</span>
+<span class="badge">🤍 Recuerdos que suenan</span>
+</div>
+</div>
+</header>
+
+<main class="card">
+<div class="cardhead">
+<div class="iconbox">♫</div>
+<div>
+<h2>Tu canción, aquí</h2>
+<p class="sub">Comparte ese tema que no puede faltar esta Navidad.</p>
+</div>
+</div>
+
+<form id="requestForm">
+<label for="guest">TU NOMBRE</label>
+<input id="guest" maxlength="45" placeholder="¿Quién la está pidiendo?" required>
+
+<label for="song">CANCIÓN Y ARTISTA</label>
+<input id="song" maxlength="120" placeholder="Ej. Last Christmas — Wham!" required>
+
+<label for="url">ENLACE DE YOUTUBE <span class="optional">· OPCIONAL</span></label>
+<input id="url" type="url" placeholder="Pega aquí el enlace si lo tienes">
+<p class="hint">✦ ¿No tienes el enlace? No te preocupes. Con el título y el artista nos basta.</p>
+
+<button type="submit">Enviar petición　↗</button>
+<div class="success" id="success">¡Qué buena elección! Tu petición quedó guardada en este dispositivo. 🎄</div>
+</form>
+
+<p class="footnote">Una canción puede traer un recuerdo entero.<br><strong style="color:#f1d89c">Gracias por ser parte de esta noche. ❤️</strong></p>
+</main>
+
+<div class="signature">✧ HECHO CON CARIÑO · NAVIDAD 2026 ✧</div>
+</div>
+
+<script>
+document.getElementById('requestForm').addEventListener('submit',function(e){
+ e.preventDefault();
+ const entry={
+  name:document.getElementById('guest').value.trim(),
+  song:document.getElementById('song').value.trim(),
+  url:document.getElementById('url').value.trim(),
+  createdAt:new Date().toISOString()
+ };
+ const key='rockola_navidad_demo_requests';
+ const items=JSON.parse(localStorage.getItem(key)||'[]');
+ items.push(entry);
+ localStorage.setItem(key,JSON.stringify(items));
+ this.reset();
+ document.getElementById('success').style.display='block';
+});
+</script>
+</body>
+</html>
